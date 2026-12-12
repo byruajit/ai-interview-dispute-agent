@@ -1,0 +1,20 @@
+# Render blueprint: one web service running the Streamlit UI with the agent in-process.
+# In Render: New > Blueprint > pick this repo, then add your API key when asked.
+# Not deployed or tested by the author of this file: do one full deploy before the live session.
+services:
+  - type: web
+    name: dispute-agent
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: streamlit run app/ui.py --server.port $PORT --server.address 0.0.0.0 --server.headless true
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: PYTHON_VERSION
+        value: 3.12.7
+      - key: MODEL
+        value: anthropic:claude-sonnet-5-5
+      - key: ANTHROPIC_API_KEY
+        sync: false
+      - key: BANK_NAME
+        value: Nilgiri Bank (fictional)

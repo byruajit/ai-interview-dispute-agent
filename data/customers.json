@@ -1,0 +1,8 @@
+[
+  {"customer_id": "C1001", "name": "Priya Sharma", "home_city": "Hyderabad", "home_country": "IN", "phone": "+91 98480 12345",
+   "card": {"card_id": "CARD-4417", "last4": "4417", "network": "VISTA", "status": "ACTIVE"}},
+  {"customer_id": "C1042", "name": "Rahul Verma", "home_city": "Pune", "home_country": "IN", "phone": "+91 99000 55501",
+   "card": {"card_id": "CARD-9026", "last4": "9026", "network": "VISTA", "status": "ACTIVE"}},
+  {"customer_id": "C1077", "name": "Ananya Iyer", "home_city": "Chennai", "home_country": "IN", "phone": "+91 98400 77003",
+   "card": {"card_id": "CARD-3358", "last4": "3358", "network": "VISTA", "status": "ACTIVE"}}
+]
