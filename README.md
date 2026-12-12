@@ -25,7 +25,7 @@ A customer says a card charge looks wrong. The agent:
 
 ```
 uv sync
-uv run pytest                          # 22 tests
+uv run pytest                          # 23 tests
 uv run python -m evals.run_evals       # 17 golden cases, the release gate
 uv run streamlit run app/ui.py         # the app, at http://localhost:8501
 ```
@@ -100,9 +100,9 @@ persistent disk, so data resets when the service restarts, which suits a demo.
 
 ## What has and has not been tested
 
-Tested: all 22 tests and 17 evals with the offline rules, on Linux, including the MCP path, the API
-and the UI. The naive agent's loop was run with a scripted model.
+Tested: 23 tests on Linux (22 of them also on Windows), including the MCP path, the API and the UI. The 17 eval cases
+pass with the offline rules and with `anthropic:claude-sonnet-5-5` (12 December 2026). The app is
+deployed on Render from this repo.
 
-Not tested here: a real model (run `scripts/smoke_llm.py` and the evals with your key), Windows,
-the Render deployment, LangSmith tracing, and the v0 agent's behaviour with a real model, which
-varies by model.
+Not tested: other model providers, LangSmith tracing, and running with `TOOL_TRANSPORT=mcp` on Render.
+The v0 agent's behaviour depends on the model and can differ from run to run.

@@ -2,7 +2,11 @@
 
     load_context -> understand -> check_triage -> policy_check -> make_plan -> request_otp -> await_otp
         -> [queue_officer -> await_officer] -> execute -> respond
-    any step can route to: clarify (ask the customer), decline (no action), handoff (human officer)
+    exits from the main path:
+        clarify  (ask the customer)        from understand
+        decline  (close, nothing changed)  from policy_check, await_otp, await_officer
+        handoff  (human officer)           from understand, check_triage, policy_check, await_otp, execute
+    await_otp loops on a wrong passcode (three tries). The officer steps run only above the threshold.
 
 The code owns the control flow. The model is called in two nodes only
 (understand, respond). Card blocks and disputes happen in one node (execute),

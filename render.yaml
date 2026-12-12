@@ -1,6 +1,6 @@
 # Render blueprint: one web service running the Streamlit UI with the agent in-process.
 # In Render: New > Blueprint > pick this repo, then add your API key when asked.
-# Not deployed or tested by the author of this file: do one full deploy before the live session.
+# Deployed from this repo on 12 December 2026.
 services:
   - type: web
     name: dispute-agent
